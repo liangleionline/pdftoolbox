@@ -1,5 +1,5 @@
 appname=pdftoolbox
-version=1.1.11
+version=1.1.12
 display_name=PDF转换工具箱
 desc=在线 PDF 转换工具：图片/压缩包转PDF、PDF转图片、PDF整合、Word/Excel/PPT/TXT/电子书转PDF。转换结果保存在应用数据目录的 downloads 文件夹中
 platform=x86
@@ -13,4 +13,4 @@ desktop_uidir=ui
 desktop_applaunchname=pdftoolbox.main
 ctl_stop=true
 install_type=
-changelog=移除「设置」面板及输出目录配置功能（含前后端相关代码）；转换结果固定保存到应用数据目录 downloads 文件夹。修复桌面图标：确保 ui/images 下 64/256 图标完整打包
+changelog=新增网页 favicon 图标（16/32/48 多尺寸 ico + 32px png + 180px 圆角图标），浏览器标签页与书签不再显示空白默认图标

@@ -1,7 +1,7 @@
 PDF 转换工具箱 —— 源码备份与更新指南
 ==================================================
-当前版本：1.1.11
-备份时间：2026-10-03
+当前版本：1.1.12
+备份时间：2026-12-02
 
 一、这份备份包含什么
 --------------------------------------------------
@@ -127,3 +127,24 @@ PDF 转换工具箱 —— 源码备份与更新指南
   2) 图标核查：根 ICON.PNG(64)、ICON_256.PNG(256) 与 app/ui/images/icon-64.png、icon-256.png
      均存在且为有效 PNG，ui/config 正确引用 images/icon-{0}.png。若飞牛应用列表图标仍不显示，
      多为 fnOS 图标缓存未刷新，建议卸载重装或重启 NAS 刷新缓存。
+
+十三、新增网页 favicon（1.1.12）
+--------------------------------------------------
+  1) 背景：应用页面此前没有 favicon，浏览器标签页/书签显示空白默认图标。
+  2) 设计：与侧栏 brand-logo 保持一致 —— 135° 蓝紫渐变(#3b82f6 → #6366f1)圆角方块 + 白色
+     加粗「PDF」。圆角半径 22%，文字宽度按图标宽度 68%~80% 反推字号（小尺寸占比略大，
+     避免 16px 下糊成一团）。全部用 PIL 8 倍超采样绘制后 LANCZOS 缩回，保证边缘抗锯齿。
+  3) 产物（均在 app/web/，随 app.tgz 打入 fpk）：
+       favicon.ico           多尺寸 16/32/48（浏览器标签页）
+       favicon-32.png        32x32 PNG（高分屏/现代浏览器）
+       apple-touch-icon.png  180x180（iOS 添加到主屏、桌面书签）
+  4) 页面引用（app/web/index.html <head>）：
+       <link rel="icon" href="/favicon.ico" sizes="any" />
+       <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+       <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+       <meta name="theme-color" content="#3b82f6" />
+  5) 生成脚本：tools/make_favicon.py（可重复执行，改动配色/文字后重跑即可）。
+     python3 tools/make_favicon.py   # 同时输出 favicon-preview.png 供预览
+  6) 验证：起本地服务实测 /favicon.ico 200 image/vnd.microsoft.icon、/favicon-32.png 200
+     image/png、/apple-touch-icon.png 200 image/png；下载后 PIL 解码确认 ico 内含
+     16/32/48 三个尺寸、圆角四角 alpha=0。
